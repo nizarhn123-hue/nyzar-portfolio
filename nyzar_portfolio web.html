@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nyzar Hadmoun — UI/UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cyan: #3EE0CF;
+    --cyan-dim: rgba(62,224,207,0.15);
+    --cyan-border: rgba(62,224,207,0.25);
+    --bg: #080A0C;
+    --card-bg: linear-gradient(145deg, #15181E 0%, #0D0E12 100%);
+    --border: #23272F;
+    --text: #E7EBEF;
+    --muted: #707D8F;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --grad-cyan: linear-gradient(135deg, #3EE0CF 0%, #17B0CF 100%);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+    background: rgba(17,19,24,0.6);
+    border-bottom: 1px solid rgba(39,44,52,0.5);
+    padding: 0 5%;
+  }
+  .nav-inner {
+    max-width: 1400px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px;
+  }
+  .logo {
+    display: flex; align-items: center;
+  }
+  .logo img {
+    height: 38px; width: auto; filter: brightness(0) invert(1);
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-body); font-weight: 500; font-size: 14px;
+    color: var(--muted); text-decoration: none; text-transform: capitalize;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  /* CONTAINER */
+  .container {
+    max-width: 1400px; margin: 0 auto; padding: 0 24px;
+  }
+
+  /* SECTION */
+  section { padding: 96px 5%; }
+  section:first-of-type { padding-top: 0; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    padding: 0 5%;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1920&q=60') center/cover no-repeat;
+    opacity: 0.12;
+    filter: grayscale(0.3);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(8,10,12,0.5) 0%, rgba(8,10,12,0.85) 50%, #080A0C 100%);
+  }
+  .hero-inner {
+    max-width: 1400px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 80px;
+    position: relative; z-index: 2; padding: 120px 24px 80px;
+  }
+  .hero-tag {
+    font-family: var(--font-display); font-weight: 500; font-size: 18px;
+    color: var(--cyan); margin-bottom: 12px;
+  }
+  .hero-name {
+    font-family: var(--font-display); font-weight: 700; font-size: 72px;
+    line-height: 1; margin-bottom: 12px;
+    color: var(--text);
+  }
+  .hero-name span {
+    background: var(--grad-cyan); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-role {
+    font-family: var(--font-display); font-size: 30px; font-weight: 400;
+    color: var(--muted); margin-bottom: 16px;
+  }
+  .hero-desc {
+    font-size: 16px; color: var(--muted); max-width: 480px;
+    line-height: 1.65; margin-bottom: 32px;
+  }
+  .hero-btns { display: flex; gap: 16px; }
+  .btn-primary {
+    font-family: var(--font-display); font-weight: 700; font-size: 16px;
+    background: var(--grad-cyan); color: #080A0C;
+    border: none; border-radius: 12px; padding: 13px 32px;
+    cursor: pointer; text-decoration: none;
+    box-shadow: 0 0 40px -10px rgba(62,224,207,0.35);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px -8px rgba(62,224,207,0.5); }
+  .btn-secondary {
+    font-family: var(--font-display); font-weight: 500; font-size: 16px;
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border); border-radius: 12px; padding: 13px 32px;
+    cursor: pointer; text-decoration: none;
+    transition: border-color .2s, color .2s;
+  }
+  .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* HERO AVATAR */
+  .hero-avatar {
+    position: relative; flex-shrink: 0;
+  }
+  .avatar-glow {
+    position: absolute; inset: -20px; border-radius: 50%;
+    background: var(--grad-cyan); opacity: 0.15; filter: blur(20px);
+  }
+  .avatar-ring {
+    width: 300px; height: 300px; border-radius: 50%;
+    border: 2px solid rgba(62,224,207,0.3);
+    overflow: hidden; position: relative;
+  }
+  .avatar-ring img { width: 100%; height: 120%; object-fit: cover; object-position: top; margin-top: -10%; }
+
+  /* SECTION HEADINGS */
+  .section-title {
+    font-family: var(--font-display); font-weight: 700; font-size: 36px;
+    margin-bottom: 48px; line-height: 1.1;
+  }
+  .section-title .grad {
+    background: var(--grad-cyan); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .about-text p { color: var(--muted); font-size: 18px; line-height: 1.65; margin-bottom: 20px; }
+
+  /* CARD */
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    box-shadow: 0 8px 32px -8px rgba(0,0,0,0.4);
+    margin-bottom: 16px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .card-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--cyan-dim); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .card-title { font-family: var(--font-display); font-weight: 700; font-size: 16px; color: var(--text); }
+  .card-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .card-sub2 { font-size: 14px; color: var(--muted); }
+
+  /* TOOLS */
+  .tools-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .tool-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    box-shadow: 0 8px 32px -8px rgba(0,0,0,0.4);
+    transition: border-color .2s, transform .2s;
+  }
+  .tool-card:hover { border-color: var(--cyan-border); transform: translateY(-3px); }
+  .tool-icon-wrap {
+    width: 56px; height: 56px; border-radius: 12px;
+    background: #1A1D23;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+  }
+  .tool-name { font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--text); }
+  .tool-bar { width: 100%; height: 6px; background: #1A1D23; border-radius: 999px; overflow: hidden; }
+  .tool-bar-fill { height: 100%; border-radius: 999px; background: var(--grad-cyan); }
+
+  /* EXPERIENCE */
+  .exp-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; padding: 32px;
+    box-shadow: 0 8px 32px -8px rgba(0,0,0,0.4);
+    max-width: 672px;
+  }
+  .exp-header { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px; }
+  .exp-icon-wrap {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--cyan-dim); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .exp-title { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--text); }
+  .exp-company { font-size: 14px; color: var(--cyan); font-weight: 500; margin-top: 4px; }
+  .exp-date { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .exp-bullets li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); }
+  .bullet-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); flex-shrink: 0; margin-top: 7px; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .project-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 8px 32px -8px rgba(0,0,0,0.4);
+    transition: border-color .2s, transform .2s;
+  }
+  .project-card:hover { border-color: var(--cyan-border); transform: translateY(-4px); }
+  .project-img {
+    height: 200px; overflow: hidden; position: relative;
+    background: #0D0E12;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+  }
+  .project-img img { width: 100%; height: 100%; object-fit: cover; }
+  .project-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,10,12,0.85) 0%, transparent 100%);
+  }
+  .project-body { padding: 32px; }
+  .project-title { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--text); margin-bottom: 12px; }
+  .project-desc { font-size: 16px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tag {
+    font-family: var(--font-body); font-weight: 500; font-size: 12px;
+    color: var(--cyan); background: #1A1D23;
+    border: 1px solid rgba(62,224,207,0.2);
+    border-radius: 999px; padding: 5px 14px;
+  }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 14px; font-weight: 500; color: var(--cyan);
+    text-decoration: underline; cursor: pointer;
+    transition: opacity .2s;
+  }
+  .project-link:hover { opacity: 0.8; }
+
+  /* SOFT SKILLS + LANGUES */
+  .skills-langs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .soft-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .soft-item {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 8px 32px -8px rgba(0,0,0,0.4);
+    font-size: 14px; font-weight: 500; color: var(--text);
+    font-family: var(--font-body);
+  }
+  .soft-item span { font-size: 18px; }
+  .lang-list { display: flex; flex-direction: column; gap: 16px; }
+  .lang-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 8px 32px -8px rgba(0,0,0,0.4);
+  }
+  .lang-left { display: flex; align-items: center; gap: 12px; }
+  .lang-flag { font-size: 22px; }
+  .lang-name { font-family: var(--font-display); font-weight: 700; font-size: 16px; color: var(--text); }
+  .lang-level { font-size: 14px; color: var(--muted); }
+
+  /* CONTACT */
+  .contact-wrap { display: flex; flex-direction: column; align-items: center; }
+  .contact-cards { display: flex; flex-direction: column; gap: 24px; width: 100%; max-width: 512px; }
+  .contact-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px;
+    display: flex; gap: 20px; align-items: center;
+    box-shadow: 0 8px 32px -8px rgba(0,0,0,0.4);
+    transition: border-color .2s;
+  }
+  .contact-card:hover { border-color: var(--cyan-border); }
+  .contact-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--cyan-dim); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .contact-label { font-size: 14px; color: var(--muted); }
+  .contact-value { font-family: var(--font-display); font-weight: 700; font-size: 16px; color: var(--text); text-decoration: none; }
+  .contact-value:hover { color: var(--cyan); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 5%; text-align: center;
+    color: var(--muted); font-size: 14px;
+  }
+  footer strong { background: var(--grad-cyan); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  /* FADE-IN ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp .7s ease both; }
+  .fade-up-1 { animation-delay: .1s; }
+  .fade-up-2 { animation-delay: .25s; }
+  .fade-up-3 { animation-delay: .4s; }
+  .fade-up-4 { animation-delay: .55s; }
+  .fade-up-5 { animation-delay: .7s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .hero-name { font-size: 52px; }
+    .tools-grid { grid-template-columns: repeat(3, 1fr); }
+    .projects-grid { grid-template-columns: 1fr; }
+    .about-grid, .skills-langs-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-avatar { display: none; }
+    .nav-links { display: none; }
+    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    .soft-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <img src="https://www.figma.com/api/mcp/asset/e2a5a0eb-9844-4dc8-903a-9292fda67385" alt="NH Logo">
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">Profil</a></li>
+      <li><a href="#tools">Outils</a></li>
+      <li><a href="#experience">Expérience</a></li>
+      <li><a href="#projects">Projets</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <p class="hero-tag fade-up fade-up-1">Bonjour, je suis</p>
+      <h1 class="hero-name fade-up fade-up-2">Nyzar <span>Hadmoun</span></h1>
+      <p class="hero-role fade-up fade-up-3">UI / UX Designer</p>
+      <p class="hero-desc fade-up fade-up-4">Étudiant en design digital, orienté UI, sérieux et créatif, avec un intérêt marqué pour la conception d'interfaces claires et intuitives.</p>
+      <div class="hero-btns fade-up fade-up-5">
+        <a href="#contact" class="btn-primary">Me Contacter</a>
+        <a href="#projects" class="btn-secondary">Mes Projets</a>
+      </div>
+    </div>
+    <div class="hero-avatar fade-up fade-up-3">
+      <div class="avatar-glow"></div>
+      <div class="avatar-ring">
+        <img src="https://www.figma.com/api/mcp/asset/247cc2c1-4a5a-4e8c-bed8-3134ca8dbeee" alt="Nyzar Hadmoun">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">À Propos <span class="grad">de Moi</span></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Étudiant en design digital, orienté UI, sérieux et créatif, avec un intérêt marqué pour la conception d'interfaces claires et intuitives. Je développe progressivement mes compétences en design d'interfaces, wireframing et prototypage, en m'appuyant sur de bonnes bases en design visuel et ergonomie.</p>
+        <p>Motivé et rigoureux, je m'investis pleinement dans mes projets académiques afin d'évoluer dans le domaine du design numérique.</p>
+      </div>
+      <div class="about-cards">
+        <div class="card">
+          <div class="card-icon">🎓</div>
+          <div>
+            <div class="card-title">Formation</div>
+            <div class="card-sub">Diplôme en Design Digital – spécialité UI/UX</div>
+            <div class="card-sub2">Cité des métiers, Casablanca · 2024–2026</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎒</div>
+          <div>
+            <div class="card-title">Baccalauréat</div>
+            <div class="card-sub">Sciences Physiques · 2023</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📍</div>
+          <div>
+            <div class="card-title" style="font-family: var(--font-body); font-weight: 400; color: var(--muted); font-size: 16px;">Berrechid, Maroc</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="container">
+    <h2 class="section-title">Mes <span class="grad">Outils</span></h2>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-icon-wrap">🎨</div>
+        <div class="tool-name">Figma</div>
+        <div class="tool-bar"><div class="tool-bar-fill" style="width:90%"></div></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon-wrap">✏️</div>
+        <div class="tool-name">Adobe XD</div>
+        <div class="tool-bar"><div class="tool-bar-fill" style="width:75%"></div></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon-wrap">🖼️</div>
+        <div class="tool-name">Photoshop</div>
+        <div class="tool-bar"><div class="tool-bar-fill" style="width:80%"></div></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon-wrap">🖊️</div>
+        <div class="tool-name">Illustrator</div>
+        <div class="tool-bar"><div class="tool-bar-fill" style="width:70%"></div></div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-icon-wrap">📐</div>
+        <div class="tool-name">Canva</div>
+        <div class="tool-bar"><div class="tool-bar-fill" style="width:90%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <h2 class="section-title"><span class="grad">Expérience</span> Professionnelle</h2>
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-icon-wrap">💼</div>
+        <div>
+          <div class="exp-title">Stagiaire Designer Digital</div>
+          <div class="exp-company">QOD Web SRL — Casablanca, Maroc</div>
+          <div class="exp-date">2025</div>
+        </div>
+      </div>
+      <ul class="exp-bullets">
+        <li><span class="bullet-dot"></span><span>Conception UI/UX complète du site Cuisinet (food industry), de la maquette fil-de-fer aux maquettes HD — 10+ écrans livrés dans Figma.</span></li>
+        <li><span class="bullet-dot"></span><span>Collaboration quotidienne avec l'équipe dev, specs pixel-perfect et cohérence visuelle sur toutes les pages.</span></li>
+        <li><span class="bullet-dot"></span><span>Application des principes UX pour restructurer la hiérarchie d'information et les flux de navigation sur 6+ templates.</span></li>
+        <li><span class="bullet-dot"></span><span>Création d'un design system complet (tokens couleurs, typographie, 20+ composants réutilisables).</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">Mes <span class="grad">Projets</span></h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="https://www.figma.com/api/mcp/asset/c14b418b-8c01-45f0-8a8f-d59141d20eec" alt="FamBank">
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">FamBank – Family Banking Mobile App</div>
+          <p class="project-desc">Conception UI/UX complète d'une application mobile bancaire familiale, permettant la gestion des finances en famille avec une expérience intuitive et moderne.</p>
+          <div class="tags">
+            <span class="tag">UI/UX</span>
+            <span class="tag">Mobile App</span>
+            <span class="tag">Figma</span>
+            <span class="tag">Banking</span>
+          </div>
+          <a href="https://www.behance.net/gallery/245223947/FamBank-Family-Banking-Mobile-App-UIUX" target="_blank" class="project-link">Voir sur Behance ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="https://www.figma.com/api/mcp/asset/d3882591-0a38-46f9-80c3-1d0454371b56" alt="Le Petit Coin">
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Le Petit Coin – Site Vitrine Café Moderne</div>
+          <p class="project-desc">Site web vitrine pour un café moderne et chaleureux. Interface élégante mettant en valeur l'histoire, les spécialités, les prix et les informations de contact.</p>
+          <div class="tags">
+            <span class="tag">UX Research</span>
+            <span class="tag">UI Design</span>
+            <span class="tag">Web</span>
+          </div>
+          <a href="https://www.behance.net/NyzarHnUI" target="_blank" class="project-link">Voir sur Behance ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="https://www.figma.com/api/mcp/asset/8393bb07-1908-4efc-b684-e0bc852c904a" alt="ReserveHub">
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">ReserveHub – Plateforme de Réservation d'Espaces</div>
+          <p class="project-desc">Conception UI/UX d'une plateforme web de réservation d'espaces avec dashboard, calendrier et système de booking intuitif — conforme WCAG.</p>
+          <div class="tags">
+            <span class="tag">UI/UX</span>
+            <span class="tag">Web App</span>
+            <span class="tag">Figma</span>
+            <span class="tag">SaaS</span>
+          </div>
+          <a href="https://www.behance.net/gallery/244299117/ReserveHub-Plateforme-de-Rservation-dEspaces" target="_blank" class="project-link">Voir sur Behance ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="https://www.figma.com/api/mcp/asset/c6d7f785-d873-4c48-aae8-0f4fe45b8537" alt="LinkUp">
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">LinkUp – Réseau Social Professionnel</div>
+          <p class="project-desc">Identité de marque et UI design d'une plateforme sociale pour étudiants et jeunes diplômés (18–30). Charte graphique complète : logo, palette (#645BD7 → #36B5F1), typographie Syne + Inter.</p>
+          <div class="tags">
+            <span class="tag">Brand Identity</span>
+            <span class="tag">UI Design</span>
+            <span class="tag">Figma</span>
+          </div>
+          <a href="https://www.behance.net/NyzarHnUI" target="_blank" class="project-link">Voir sur Behance ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOFT SKILLS + LANGUES -->
+<section id="skills">
+  <div class="container">
+    <div class="skills-langs-grid">
+      <div>
+        <h2 class="section-title" style="font-size:30px;">Compétences <span class="grad">Comportementales</span></h2>
+        <div class="soft-grid">
+          <div class="soft-item"><span>✨</span> Créativité</div>
+          <div class="soft-item"><span>📋</span> Organisation</div>
+          <div class="soft-item"><span>🚀</span> Autonomie</div>
+          <div class="soft-item"><span>🤝</span> Esprit d'équipe</div>
+          <div class="soft-item"><span>🔥</span> Motivation</div>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-title" style="font-size:30px; background: var(--grad-cyan); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Langues</h2>
+        <div class="lang-list">
+          <div class="lang-card">
+            <div class="lang-left"><span class="lang-flag">🇲🇦</span><span class="lang-name">Arabe</span></div>
+            <span class="lang-level">Langue maternelle</span>
+          </div>
+          <div class="lang-card">
+            <div class="lang-left"><span class="lang-flag">🇫🇷</span><span class="lang-name">Français</span></div>
+            <span class="lang-level">Bon niveau</span>
+          </div>
+          <div class="lang-card">
+            <div class="lang-left"><span class="lang-flag">🇬🇧</span><span class="lang-name">Anglais</span></div>
+            <span class="lang-level">Intermédiaire</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <h2 class="section-title" style="text-align:center;">Me <span class="grad">Contacter</span></h2>
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Téléphone</div>
+            <a href="tel:+212638363774" class="contact-value">+212 638 363 774</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <a href="mailto:nizarhn123@gmail.com" class="contact-value">nizarhn123@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Localisation</div>
+            <span class="contact-value">Berrechid, Maroc</span>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">🎨</div>
+          <div>
+            <div class="contact-label">Portfolio</div>
+          <a href="https://www.behance.net/NyzarHnUI" target="_blank" class="contact-value" style="color: var(--cyan); text-decoration: underline;">behance.net/NyzarHnUI</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <strong>Nyzar Hadmoun</strong>. Tous droits réservés.</p>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.project-card, .tool-card, .exp-card, .lang-card, .soft-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
